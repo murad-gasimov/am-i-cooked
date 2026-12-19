@@ -3,49 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ course_name }} — Am I Cooked?</title>
-  <style>
-    :root { --bg:#0f172a; --card:#1e293b; --muted:#94a3b8; --text:#f8fafc; --border:#334155; --accent:#f97316; }
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; max-width:520px; width:100%; padding:28px; }
-    .badge { display:inline-block; padding:6px 14px; border-radius:999px; font-size:0.9rem; font-weight:700; margin:12px 0; }
-    .safe { background:#064e3b; color:#6ee7b7; }
-    .pass { background:#134e4a; color:#5eead4; }
-    .warn { background:#78350f; color:#fcd34d; }
-    .cooked { background:#7f1d1d; color:#fca5a5; }
-    .score { font-size:2.8rem; font-weight:800; margin:8px 0; }
-    .bar { height:10px; background:#0b1220; border-radius:99px; overflow:hidden; margin:14px 0 18px; }
-    .bar > div { height:100%; background:var(--accent); }
-    .box { background:#0b1220; border:1px solid var(--border); border-radius:10px; padding:14px; margin-top:16px; }
-    a { display:inline-block; margin-top:20px; color:#fb923c; text-decoration:none; font-weight:600; }
-  </style>
+  <title>{{ course_name }} - Am I cooked?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..700&family=Bitter:wght@600..800&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <div class="card">
-    <div style="color:var(--muted); font-size:0.85rem;">AM I COOKED? · {{ course_name }}</div>
-    {% if error %}
-      <div class="badge cooked">Invalid Request</div>
-      <p>{{ error }}</p>
-    {% else %}
-      <div class="score">{{ '%g'|format(result.score) }} <span style="font-size:1.2rem; color:var(--muted);">/ {{ '%g'|format(result.max_score) }}</span></div>
-      <div style="color:var(--muted); font-size:0.9rem;">{{ result.label }} · Pass mark: {{ '%g'|format(result.pass_mark) }}</div>
-      <div class="bar"><div style="width:{{ result.percent_fill }}%;"></div></div>
-      <div class="badge {{ result.level }}">{{ result.verdict }}</div>
-      <p style="line-height:1.5;">{{ result.message }}</p>
-      {% if result.remaining_weight %}
-      <div class="box">
-        <strong>Remaining final weight:</strong> {{ '%g'|format(result.remaining_weight) }}%<br>
-        {% if result.impossible %}
-          <span style="color:#fca5a5;">Even a perfect score won't reach the pass mark (needs {{ '%g'|format(result.needed_on_final) }} / {{ '%g'|format(result.max_score) }}).</span>
-        {% elif result.already_safe %}
-          <span style="color:#6ee7b7;">You've already secured a passing grade mathematically.</span>
-        {% else %}
-          <strong>Needed on final to pass:</strong> {{ '%g'|format(result.needed_on_final) }} / {{ '%g'|format(result.max_score) }}
+  <main class="slip-page">
+    <article class="slip">
+      <h1 class="slip-course">{{ course_name }}</h1>
+      {% if error %}
+        <h2 class="slip-title">Could not calculate</h2>
+        <div class="err-box" role="alert">{{ error }}</div>
+        <p class="slip-msg">Check the scale name and score range in the link, or add the course from the main page.</p>
+      {% else %}
+        {% set raw_pass = (result.pass_mark / result.max_score * 100) if result.max_score else 50 %}
+        {% set pass_pct = ([0, raw_pass, 100]|sort)[1] %}
+        {% set fill_pct = ([0, result.percent_fill|default(0), 100]|sort)[1] %}
+        <div class="lcd-box">
+          <div class="lcd-score">{{ '%g'|format(result.score) }} <span>/ {{ '%g'|format(result.max_score) }}</span></div>
+          <p class="lcd-scale">{{ result.label }}. Pass mark is {{ '%g'|format(result.pass_mark) }}.</p>
+          <div class="bar-track" role="img" aria-label="Score {{ '%g'|format(result.score) }} out of {{ '%g'|format(result.max_score) }}, pass mark {{ '%g'|format(result.pass_mark) }}">
+            <div class="bar-fill {{ result.level }}" style="--fill:{{ fill_pct }}%"></div>
+            <span class="pass-pin" style="left:{{ pass_pct }}%" title="Pass mark"></span>
+          </div>
+          <div class="bar-labels">
+            <span>0</span>
+            <span>Pass: {{ '%g'|format(result.pass_mark) }}</span>
+            <span>{{ '%g'|format(result.max_score) }}</span>
+          </div>
+        </div>
+        <div class="slip-tag"><span class="tag {{ result.level }}">{{ result.verdict }}</span></div>
+        <p class="slip-msg">{{ result.message }}</p>
+        {% if result.remaining_weight %}
+        <div class="final-box">
+          <strong>Final exam math ({{ '%g'|format(result.remaining_weight) }}% left)</strong>
+          {% if result.impossible %}
+            <span class="txt-bad">Even a perfect score will not reach the pass mark. You would need {{ '%g'|format(result.needed_on_final) }} out of {{ '%g'|format(result.max_score) }}.</span>
+          {% elif result.already_safe %}
+            <span class="txt-ok">Already safe. Even 0 on the final keeps you at or above the pass mark.</span>
+          {% else %}
+            Score at least <strong>{{ '%g'|format(result.needed_on_final) }} out of {{ '%g'|format(result.max_score) }}</strong> on the final to pass.
+          {% endif %}
+        </div>
         {% endif %}
-      </div>
       {% endif %}
-    {% endif %}
-    <a href="/">&larr; Back to calculator</a>
-  </div>
+      <a class="back-link" href="/">Back to course list</a>
+    </article>
+  </main>
 </body>
 </html>
