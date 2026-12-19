@@ -11,7 +11,7 @@
 
 ## Live app & video
 
-- **Live URL (Render):** _TBD - add after PW#7 deploy_
+- **Live URL (Render):** https://am-i-cooked-kh5i.onrender.com
 - **Presentation video:** _TBD - unlisted YouTube or Drive link before Dec 22, 23:59_
 
 ### Video timestamps
@@ -86,5 +86,5 @@ Open `http://localhost:5000` (health check: `/health`).
 
 | Member | Responsibilities |
 | ------ | ---------------- |
-| Murad Gasimov (`@murad-gasimov`) | Core Flask app, design patterns, Dockerfile, CI/CD, calculator tests, Render & UptimeRobot |
-| Yusif Rashidli (`@4311kamil`) | Route integration tests, feature branch PR, docs updates & video presentation |
+| Murad Gasimov (`@murad-gasimov`) | Flask core app, design patterns (Bonus), Dockerfile, GitHub Actions CI/CD, calculator unit tests & Render auto-deploy |
+| Yusif Rashidli (`@4311kamil`) | Route/API integration tests, feature branch & PR workflow, UptimeRobot monitoring, logs & rollback demo (PW#8), README updates & video presentation |
