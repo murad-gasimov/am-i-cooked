@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ course_name }} — Am I Cooked?</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --muted:#94a3b8; --text:#f8fafc; --border:#334155; --accent:#f97316; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; max-width:520px; width:100%; padding:28px; }
+    .badge { display:inline-block; padding:6px 14px; border-radius:999px; font-size:0.9rem; font-weight:700; margin:12px 0; }
+    .safe { background:#064e3b; color:#6ee7b7; }
+    .pass { background:#134e4a; color:#5eead4; }
+    .warn { background:#78350f; color:#fcd34d; }
+    .cooked { background:#7f1d1d; color:#fca5a5; }
+    .score { font-size:2.8rem; font-weight:800; margin:8px 0; }
+    .bar { height:10px; background:#0b1220; border-radius:99px; overflow:hidden; margin:14px 0 18px; }
+    .bar > div { height:100%; background:var(--accent); }
+    .box { background:#0b1220; border:1px solid var(--border); border-radius:10px; padding:14px; margin-top:16px; }
+    a { display:inline-block; margin-top:20px; color:#fb923c; text-decoration:none; font-weight:600; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div style="color:var(--muted); font-size:0.85rem;">AM I COOKED? · {{ course_name }}</div>
+    {% if error %}
+      <div class="badge cooked">Invalid Request</div>
+      <p>{{ error }}</p>
+    {% else %}
+      <div class="score">{{ '%g'|format(result.score) }} <span style="font-size:1.2rem; color:var(--muted);">/ {{ '%g'|format(result.max_score) }}</span></div>
+      <div style="color:var(--muted); font-size:0.9rem;">{{ result.label }} · Pass mark: {{ '%g'|format(result.pass_mark) }}</div>
+      <div class="bar"><div style="width:{{ result.percent_fill }}%;"></div></div>
+      <div class="badge {{ result.level }}">{{ result.verdict }}</div>
+      <p style="line-height:1.5;">{{ result.message }}</p>
+      {% if result.remaining_weight %}
+      <div class="box">
+        <strong>Remaining final weight:</strong> {{ '%g'|format(result.remaining_weight) }}%<br>
+        {% if result.impossible %}
+          <span style="color:#fca5a5;">Even a perfect score won't reach the pass mark (needs {{ '%g'|format(result.needed_on_final) }} / {{ '%g'|format(result.max_score) }}).</span>
+        {% elif result.already_safe %}
+          <span style="color:#6ee7b7;">You've already secured a passing grade mathematically.</span>
+        {% else %}
+          <strong>Needed on final to pass:</strong> {{ '%g'|format(result.needed_on_final) }} / {{ '%g'|format(result.max_score) }}
+        {% endif %}
+      </div>
+      {% endif %}
+    {% endif %}
+    <a href="/">&larr; Back to calculator</a>
+  </div>
+</body>
+</html>
