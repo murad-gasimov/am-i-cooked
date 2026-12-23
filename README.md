@@ -12,20 +12,20 @@
 ## Live app & video
 
 - **Live URL (Render):** https://am-i-cooked-kh5i.onrender.com
-- **Presentation video:** _TBD - unlisted YouTube or Drive link before Dec 22, 23:59_
+- **Presentation video:** https://drive.google.com/file/d/1lpSOmvEfEl5jTF-jexlOltSF1SVKlJ2K/view?usp=sharing
 
 ### Video timestamps
 
 | # | Segment | Timestamp |
 | - | ------- | --------- |
-| 0 | Introduction | `00:00` |
-| 1 | Repository tour (PW#1, PW#2) | `TBD` |
-| 2 | App and container (PW#2, PW#5) | `TBD` |
-| 3 | Tests (PW#3) | `TBD` |
-| 4 | Design patterns (Bonus) | `TBD` |
-| 5 | Commit to production - uncut (PW#4, PW#6, PW#7) | `TBD` |
-| 6 | Failure and recovery - uncut (PW#8) | `TBD` |
-| 7 | Wrap-up | `TBD` |
+| 0 | Introduction and pipeline diagram | `00:00` |
+| 1 | Repository tour (PW#1, PW#2) | `01:17` |
+| 2 | App and container (PW#2, PW#5) | `02:48` |
+| 3 | Tests (PW#3) | `04:27` |
+| 4 | Design patterns (Bonus) | `05:18` |
+| 5 | Commit to production - uncut (PW#4, PW#6, PW#7) | `06:31` |
+| 6 | Failure and recovery - uncut (PW#8) | `08:51` |
+| 7 | Wrap-up | `12:23` |
 
 ## Pipeline overview
 
